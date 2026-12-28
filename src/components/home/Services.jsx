@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { NavLink } from "react-router-dom";
 import {
@@ -9,6 +10,8 @@ import {
     ArrowRight,
     CheckCircle2,
     PawPrint,
+    Apple,
+    House,
 } from "lucide-react";
 
 const services = [
@@ -25,6 +28,7 @@ const services = [
             "Same-day medical support",
         ],
         icon: Stethoscope,
+        image: "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=900&q=85",
         path: "/services",
     },
     {
@@ -40,6 +44,7 @@ const services = [
             "Ear & nail maintenance",
         ],
         icon: Scissors,
+        image: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=85",
         path: "/services",
     },
     {
@@ -55,6 +60,7 @@ const services = [
             "Parasite & dental care",
         ],
         icon: ShieldCheck,
+        image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=85",
         path: "/services",
     },
     {
@@ -70,203 +76,185 @@ const services = [
             "Direct owner updates",
         ],
         icon: Heart,
+        image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=85",
+        path: "/services",
+    },
+    {
+        id: "boarding-daycare",
+        number: "05",
+        title: "Boarding & Daycare",
+        tagline: "A safe, happy home away from home.",
+        description:
+            "Comfortable boarding and supervised daycare with personalized attention, playful activities, and a safe environment while you're away.",
+        highlights: [
+            "Comfortable overnight stays",
+            "Supervised playtime & activities",
+            "Daily care & owner updates",
+        ],
+        icon: House,
+        image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=85",
+        path: "/services",
+    },
+    {
+        id: "pet-nutrition",
+        number: "06",
+        title: "Pet Nutrition",
+        tagline: "Better nutrition, happier lives.",
+        description:
+            "Personalized dietary recommendations, weight management plans, and nutritional guidance to support your pet's health at every life stage.",
+        highlights: [
+            "Personalized diet recommendations",
+            "Weight management guidance",
+            "Age-specific nutrition plans",
+        ],
+        icon: Apple,
+        image: "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=900&q=85",
         path: "/services",
     },
 ];
 
-function Services() {
-    const [activeId, setActiveId] = useState(services[0].id);
-    const detailRefs = useRef({});
-
-    useEffect(() => {
-        const observers = [];
-
-        services.forEach((service) => {
-            const el = detailRefs.current[service.id];
-            if (!el) return;
-
-            const observer = new IntersectionObserver(
-                ([entry]) => {
-                    if (entry.isIntersecting) {
-                        setActiveId(service.id);
-                    }
-                },
-                {
-                    rootMargin: "-25% 0px -50% 0px",
-                    threshold: 0.1,
-                }
-            );
-
-            observer.observe(el);
-            observers.push(observer);
-        });
-
-        return () => observers.forEach((obs) => obs.disconnect());
-    }, []);
-
-    const handleSelectService = (id) => {
-        setActiveId(id);
-        detailRefs.current[id]?.scrollIntoView({
-            behavior: "smooth",
-            block: "center",
-        });
-    };
+function ServiceCard({ service, index }) {
+    const [isFlipped, setIsFlipped] = useState(false);
+    const Icon = service.icon;
 
     return (
-        <section id="services" className="bg-[#FAF5ED] px-6 py-16 md:py-24 relative ">
-            {/* Paw Prints */}
-            <PawPrint
-                className="pointer-events-none absolute right-[8%] top-8 h-10 w-10 rotate-[-20deg] text-[#694630] opacity-20"
-                fill="#694630"
-                stroke="#694630"
-            />
+        <motion.article
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+                duration: 0.5,
+                delay: index * 0.1,
+                ease: "easeOut",
+            }}
+            className="group"
+        >
+            <div
+                className="relative h-[340px] w-full cursor-pointer"
+                style={{ perspective: "1200px" }}
+                onMouseLeave={() => setIsFlipped(false)}
+            >
+                <div
+                    className={`relative h-full w-full rounded-3xl transition-transform duration-700 ease-in-out [transform-style:preserve-3d] ${isFlipped
+                        ? "[transform:rotateY(180deg)]"
+                        : "group-hover:[transform:rotateY(180deg)]"
+                        }`}
+                    onClick={() => setIsFlipped((prev) => !prev)}
+                >
+                    {/* Front Face */}
+                    <div
+                        className="absolute inset-0 overflow-hidden rounded-3xl border border-pawcare-gray bg-pawcare-white shadow-sm [backface-visibility:hidden]"
+                    >
+                        <div className="h-[245px] overflow-hidden">
+                            <img
+                                src={service.image}
+                                alt={service.title}
+                                loading="lazy"
+                                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            />
+                        </div>
+
+                        <div className="flex h-[95px] flex-col items-center justify-center gap-1.5">
+                            <h3 className="text-lg font-semibold text-pawcare-brown">
+                                {service.title}
+                            </h3>
+
+                            <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-pawcare-olive">
+                                <PawPrint className="h-3.5 w-3.5" />
+                                Tap to explore
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Back Face */}
+                    <div
+                        className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-3xl border border-pawcare-brown bg-pawcare-brown p-6 text-center text-pawcare-white shadow-lg [transform:rotateY(180deg)] [backface-visibility:hidden]"
+                    >
+                        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-pawcare-olive/40 bg-pawcare-olive/15 text-pawcare-cream">
+                            <Icon className="h-7 w-7" strokeWidth={1.7} />
+                        </div>
+
+                        <span className="mb-1 text-[11px] font-bold tracking-[2px] text-pawcare-olive">
+                            SERVICE {service.number}
+                        </span>
+
+                        <h3 className="font-serif text-2xl font-bold">
+                            {service.title}
+                        </h3>
+
+                        <p className="mt-2 text-sm leading-relaxed text-pawcare-cream/80">
+                            {service.description}
+                        </p>
+
+                        <ul className="mt-4 space-y-2 text-left">
+                            {service.highlights.map((item) => (
+                                <li
+                                    key={item}
+                                    className="flex items-center gap-2 text-xs text-pawcare-cream"
+                                >
+                                    <CheckCircle2 className="h-4 w-4 shrink-0 text-pawcare-olive" />
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
+
+                        <NavLink
+                            to={service.path}
+                            onClick={(event) => event.stopPropagation()}
+                            className="mt-5 inline-flex items-center gap-2 border-b border-pawcare-olive pb-1 text-sm font-semibold text-pawcare-white transition-colors hover:text-pawcare-olive"
+                        >
+                            Explore Service
+                            <ArrowRight className="h-4 w-4" />
+                        </NavLink>
+                    </div>
+                </div>
+            </div>
+        </motion.article>
+    );
+}
+
+function Services() {
+    return (
+        <section
+            id="services"
+            className="relative overflow-hidden bg-pawcare-cream px-6 py-16 md:py-24"
+        >
+            <PawPrint className="pointer-events-none absolute right-[7%] top-10 h-12 w-12 rotate-[-20deg] text-pawcare-brown opacity-15" />
 
             <div className="mx-auto max-w-7xl">
                 {/* Section Header */}
                 <motion.div
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
-                    className="mb-12 text-center lg:text-left"
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                    className="mb-12 text-center"
                 >
-                    <div className="flex items-center justify-center gap-4 lg:justify-start">
-                        <h2 className="font-serif text-3xl font-bold text-[#4A2E1B] md:text-4xl">
-                            Our Pet Care Services
-                        </h2>
-                        <span className="hidden h-px flex-1 max-w-32 bg-[#E2D6C6] sm:block" />
-                    </div>
-                    <p className="mt-2 text-sm text-[#6B5444] md:text-base">
-                        Everything your pet needs under one roof.
+                    <span className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[3px] text-pawcare-olive">
+                        <span className="h-px w-7 bg-pawcare-olive" />
+                        What We Offer
+                        <span className="h-px w-7 bg-pawcare-olive" />
+                    </span>
+
+                    <h2 className="font-serif text-3xl font-bold text-pawcare-brown md:text-5xl">
+                        Our Pet Care Services
+                    </h2>
+
+                    <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-pawcare-brown/75 md:text-base">
+                        Everything your beloved pet needs, delivered with
+                        compassion, expertise, and a whole lot of love.
                     </p>
                 </motion.div>
 
-                {/* Two-Part Layout */}
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
-                    {/* Left Part: Sticky Service Names */}
-                    <aside className="lg:sticky lg:top-[30%] lg:col-span-5">
-                        <div className="rounded-2xl border border-[#E8DFD3] bg-[#FBF8F3] p-4 shadow-xs">
-                            <p className="mb-3 px-2 text-xs font-semibold tracking-[2px] text-[#7A6352] uppercase">
-                                Services
-                            </p>
-                            <nav aria-label="Service navigation" className="space-y-2">
-                                {services.map((service) => {
-                                    const Icon = service.icon;
-                                    const isActive = activeId === service.id;
-
-                                    return (
-                                        <button
-                                            key={service.id}
-                                            type="button"
-                                            onClick={() => handleSelectService(service.id)}
-                                            className={`group flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition-all duration-200 ${isActive
-                                                ? "border-[#694630] bg-[#694630] text-[#FAF5ED] shadow-sm"
-                                                : "border-transparent bg-[#FAF5ED]/70 text-[#4A2E1B] hover:border-[#D6C7B5] hover:bg-[#E9E4CF]/60"
-                                                }`}
-                                        >
-                                            <div className="flex min-w-0 items-center gap-3">
-                                                <span
-                                                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors ${isActive
-                                                        ? "bg-[#79A242] text-white"
-                                                        : "bg-[#E6E5C8] text-[#4A2E1B] group-hover:bg-[#79A242] group-hover:text-white"
-                                                        }`}
-                                                >
-                                                    <Icon className="h-5 w-5" strokeWidth={1.8} />
-                                                </span>
-                                                <div className="min-w-0">
-                                                    <span
-                                                        className={`block text-[11px] font-semibold tracking-wider ${isActive ? "text-[#E9E4CF]" : "text-[#79A242]"
-                                                            }`}
-                                                    >
-                                                        {service.number}
-                                                    </span>
-                                                    <span className="block truncate text-sm font-bold">
-                                                        {service.title}
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <ArrowRight
-                                                className={`h-4 w-4 shrink-0 transition-transform ${isActive
-                                                    ? "translate-x-0.5 text-[#FAF5ED]"
-                                                    : "text-[#694630] group-hover:translate-x-0.5"
-                                                    }`}
-                                            />
-                                        </button>
-                                    );
-                                })}
-                            </nav>
-                        </div>
-                    </aside>
-
-                    {/* Right Part: Scrollable Service Details */}
-                    <div className="space-y-6 lg:col-span-7">
-                        {services.map((service) => {
-                            const Icon = service.icon;
-                            const isActive = activeId === service.id;
-
-                            return (
-                                <motion.article
-                                    key={service.id}
-                                    ref={(el) => {
-                                        detailRefs.current[service.id] = el;
-                                    }}
-                                    initial={{ opacity: 0, y: 18 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true, amount: 0.25 }}
-                                    transition={{ duration: 0.45, ease: "easeOut" }}
-                                    className={`rounded-2xl border p-6 transition-all duration-300 md:p-8 ${isActive
-                                        ? "border-[#79A242] bg-white shadow-md"
-                                        : "border-[#E8DFD3] bg-[#FBF8F3] shadow-xs"
-                                        }`}
-                                >
-                                    <div className="flex items-start justify-between gap-4">
-                                        <div className="flex items-center gap-3.5">
-                                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E6E5C8] text-[#4A2E1B]">
-                                                <Icon className="h-6 w-6" strokeWidth={1.8} />
-                                            </div>
-                                            <div>
-                                                <span className="text-xs font-bold tracking-wider text-[#79A242]">
-                                                    SERVICE {service.number}
-                                                </span>
-                                                <h3 className="font-serif text-2xl font-bold text-[#4A2E1B]">
-                                                    {service.title}
-                                                </h3>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <p className="mt-3 text-sm font-semibold text-[#694630]">
-                                        {service.tagline}
-                                    </p>
-                                    <p className="mt-2 text-sm leading-relaxed text-[#6B5444] md:text-base">
-                                        {service.description}
-                                    </p>
-
-                                    <ul className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                                        {service.highlights.map((item) => (
-                                            <li
-                                                key={item}
-                                                className="flex items-center gap-2 rounded-xl bg-[#FAF5ED] px-3 py-2 text-xs font-medium text-[#4A2E1B]"
-                                            >
-                                                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#79A242]" />
-                                                <span>{item}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-
-                                    <div className="mt-6 flex items-center justify-between border-t border-[#E8DFD3] pt-4">
-                                        <NavLink
-                                            to={service.path}
-                                            className="inline-flex items-center gap-2 text-sm font-semibold text-[#694630] transition-colors hover:text-[#79A242]"
-                                        >
-                                            Explore {service.title}
-                                            <ArrowRight className="h-4 w-4" />
-                                        </NavLink>
-                                    </div>
-                                </motion.article>
-                            );
-                        })}
-                    </div>
+                {/* Service Cards */}
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                    {services.map((service, index) => (
+                        <ServiceCard
+                            key={service.id}
+                            service={service}
+                            index={index}
+                        />
+                    ))}
                 </div>
             </div>
         </section>

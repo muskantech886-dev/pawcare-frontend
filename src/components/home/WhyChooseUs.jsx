@@ -1,255 +1,191 @@
 
 import { motion } from "framer-motion";
-import { Heart, PawPrint, Home, ShieldCheck } from "lucide-react";
+import { NavLink } from "react-router-dom";
+import {
+    Heart,
+    PawPrint,
+    Home,
+    ShieldCheck,
+    ArrowRight,
+    CheckCircle2,
+    Sparkles,
+} from "lucide-react";
 
 const reasons = [
     {
-        step: "01",
         title: "Expert Care",
-        subtitle: "by Professionals",
-        description:
-            "Licensed veterinarians and specialists delivering accurate diagnostics and gentle treatment.",
+        description: "by experienced professionals",
         icon: Heart,
-        image: "/service4.png",
-        alt: "Veterinarian gently examining a golden retriever",
     },
     {
-        step: "02",
         title: "Compassionate",
-        subtitle: "Pet Wellness",
-        description:
-            "Calm, fear-free handling designed around comfort, preventive routines, and emotional ease.",
+        description: "care for every pet",
         icon: PawPrint,
-        image: "/service1.png",
-        alt: "Puppy and kitten resting peacefully together",
     },
     {
-        step: "03",
-        title: "Modern",
-        subtitle: "Facilities",
-        description:
-            "Clean, well-equipped exam and grooming spaces built for safety and quick recovery.",
+        title: "Modern Facilities",
+        description: "clean and comfortable spaces",
         icon: Home,
-        image: "/service2.png",
-        alt: "Modern sunlit veterinary examination room",
     },
     {
-        step: "04",
-        title: "Trusted by",
-        subtitle: "Pet Owners",
-        description:
-            "Transparent guidance and lasting relationships with families across every life stage.",
+        title: "Trusted Care",
+        description: "built around your pet's needs",
         icon: ShieldCheck,
-        image: "/service3.png",
-        alt: "Happy pet owner with golden retriever and veterinarian",
+    },
+];
+
+const images = [
+    {
+        src: "/service1.png",
+        alt: "Pets receiving compassionate care",
+        className: "col-span-2 row-span-2",
+    },
+    {
+        src: "/service2.png",
+        alt: "Modern pet care facilities",
+        className: "col-span-1 row-span-1",
+    },
+    {
+        src: "/service3.png",
+        alt: "Happy pet with its caregiver",
+        className: "col-span-1 row-span-2",
+    },
+    {
+        src: "/service4.png",
+        alt: "Veterinarian caring for a pet",
+        className: "col-span-2 row-span-1",
     },
 ];
 
 function WhyChooseUs() {
     return (
-        <section className="relative overflow-hidden bg-[#FAF5ED] px-6 py-16 md:py-24">
+        <section className="overflow-hidden bg-pawcare-white px-6 py-16 md:py-24">
+            <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
 
-            {/* Left and Right Decorative Paw Prints */}
-            <div className="pointer-events-none absolute inset-0 z-0">
-
-                <PawPrint
-                    className="absolute left-[20%] top-[15%] h-10 w-10 -rotate-12 text-[#694630] opacity-20"
-                    fill="#694630"
-                    stroke="#694630"
-                />
-
-                <PawPrint
-                    className="absolute right-[25%] top-[20%] h-20 w-20 rotate-12 text-[#694630] opacity-20"
-                    fill="#694630"
-                    stroke="#694630"
-                />
-
-                <PawPrint
-                    className="absolute left-[9%] top-[48%] h-12 w-12 rotate-45 text-[#694630] opacity-15"
-                    fill="#694630"
-                    stroke="#694630"
-                />
-
-                <PawPrint
-                    className="absolute right-[20%] top-[50%] h-10 w-10 -rotate-12 text-[#694630] opacity-15"
-                    fill="#694630"
-                    stroke="#694630"
-                />
-
-                <PawPrint
-                    className="absolute bottom-[12%] left-[10%] h-11 w-11 rotate-12 text-[#694630] opacity-20"
-                    fill="#694630"
-                    stroke="#694630"
-                />
-
-                <PawPrint
-                    className="absolute bottom-[37%] right-[10%] h-12 w-12 -rotate-12 text-[#694630] opacity-20"
-                    fill="#694630"
-                    stroke="#694630"
-                />
-
-            </div>
-
-            <div className="relative z-10 mx-auto max-w-5xl">
-
-                {/* Heading */}
+                {/* Left Content */}
                 <motion.div
-                    initial={{ opacity: 0, y: 14 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
-                    className="mb-14 text-center"
+                    initial={{ opacity: 0, x: -30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.7 }}
                 >
-                    <span className="inline-block rounded-full bg-[#E9E4CF] px-3.5 py-1 text-xs font-semibold tracking-wider text-[#694630] uppercase">
-                        Our Standard
-                    </span>
+                    <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-pawcare-olive/30 bg-pawcare-cream px-4 py-2 text-xs font-semibold uppercase tracking-wider text-pawcare-olive">
+                        <PawPrint className="h-4 w-4" />
+                        Why Choose PAWCARE
+                    </div>
 
-                    <h2 className="mt-3 font-serif text-3xl font-bold text-[#4A2E1B] md:text-4xl">
-                        Why Choose PAWCARE?
+                    <h2 className="max-w-xl font-serif text-4xl font-bold leading-tight text-pawcare-brown md:text-5xl">
+                        Going Beyond Care.
+                        <span className="block text-pawcare-olive">
+                            Creating Happy Lives.
+                        </span>
                     </h2>
 
-                    <p className="mt-1.5 text-sm text-[#6B5444] md:text-base">
-                        Because they deserve the best.
+                    <p className="mt-5 max-w-xl text-sm leading-7 text-pawcare-black/70 md:text-base">
+                        Your pets deserve more than ordinary care.
+                        At PAWCARE, we combine professional expertise,
+                        compassion, and a comfortable environment to
+                        make every visit a positive experience.
                     </p>
-                </motion.div>
 
-                {/* Center Stepper */}
-                <div className="relative">
-
-                    {/* Vertical Track */}
-                    <div
-                        aria-hidden="true"
-                        className="absolute top-2 bottom-2 left-6 w-px -translate-x-1/2 bg-[#D8CBB8] md:left-1/2"
-                    />
-
-                    {/* Animated Progress Fill */}
-                    <motion.div
-                        aria-hidden="true"
-                        initial={{ scaleY: 0 }}
-                        whileInView={{ scaleY: 1 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{ duration: 0.9, ease: "easeOut" }}
-                        className="absolute top-2 bottom-2 left-6 w-[2px] -translate-x-1/2 origin-top bg-[#79A242] md:left-1/2"
-                    />
-
-                    <div className="space-y-10 md:space-y-14">
-
-                        {reasons.map((item, index) => {
-                            const Icon = item.icon;
-                            const isEven = index % 2 === 0;
+                    {/* Reasons Grid */}
+                    <div className="mt-9 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
+                        {reasons.map((reason, index) => {
+                            const Icon = reason.icon;
 
                             return (
                                 <motion.div
-                                    key={item.step}
-                                    initial={{ opacity: 0, y: 20 }}
+                                    key={reason.title}
+                                    initial={{ opacity: 0, y: 15 }}
                                     whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true, amount: 0.3 }}
+                                    viewport={{ once: true }}
                                     transition={{
                                         duration: 0.45,
-                                        delay: index * 0.08,
-                                        ease: "easeOut",
+                                        delay: index * 0.1,
                                     }}
-                                    className="relative grid grid-cols-[48px_1fr] items-center gap-4 md:grid-cols-[1fr_72px_1fr] md:gap-6"
+                                    className="flex items-center gap-3"
                                 >
-
-                                    {/* Left Side */}
-                                    <div className="hidden md:block">
-                                        {isEven && (
-                                            <StepCard item={item} align="left" />
-                                        )}
+                                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pawcare-cream text-pawcare-brown transition-colors duration-300 hover:bg-pawcare-olive hover:text-pawcare-white">
+                                        <Icon className="h-5 w-5" />
                                     </div>
 
-                                    {/* Center Stepper Node */}
-                                    <div className="relative z-10 flex flex-col items-center justify-center">
-                                        <motion.div
-                                            whileHover={{ scale: 1.08 }}
-                                            transition={{
-                                                type: "spring",
-                                                stiffness: 320,
-                                                damping: 20,
-                                            }}
-                                            className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#FAF5ED] bg-[#694630] text-[#FAF5ED] shadow-sm transition-colors duration-300 hover:bg-[#79A242] md:h-14 md:w-14"
-                                        >
-                                            <Icon
-                                                className="h-5 w-5 md:h-6 md:w-6"
-                                                strokeWidth={1.8}
-                                            />
-                                        </motion.div>
+                                    <div>
+                                        <h3 className="text-sm font-bold text-pawcare-black md:text-base">
+                                            {reason.title}
+                                        </h3>
 
-                                        <span className="mt-1 rounded-full bg-[#E9E4CF] px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#694630]">
-                                            {item.step}
-                                        </span>
+                                        <p className="mt-1 text-xs text-pawcare-black/60 md:text-sm">
+                                            {reason.description}
+                                        </p>
                                     </div>
-
-                                    {/* Right Side / Mobile Card */}
-                                    <div className="md:col-start-3">
-                                        <div className="md:hidden">
-                                            <StepCard item={item} align="left" />
-                                        </div>
-
-                                        {!isEven && (
-                                            <div className="hidden md:block">
-                                                <StepCard item={item} align="left" />
-                                            </div>
-                                        )}
-                                    </div>
-
                                 </motion.div>
                             );
                         })}
-
                     </div>
-                </div>
+
+                    {/* CTA */}
+                    <NavLink
+                        to="/contact"
+                        className="group mt-9 inline-flex items-center gap-3 rounded-full bg-pawcare-brown px-7 py-3.5 text-sm font-semibold text-pawcare-white shadow-sm transition-all duration-300 hover:bg-pawcare-olive"
+                    >
+                        Get to Know Us
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </NavLink>
+                </motion.div>
+
+                {/* Right Image Collage */}
+                <motion.div
+                    initial={{ opacity: 0, x: 30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.7 }}
+                    className="relative mx-auto w-full max-w-xl"
+                >
+                    <div className="grid h-[430px] grid-cols-3 grid-rows-3 gap-3 sm:h-[520px] sm:gap-4">
+                        {images.map((image, index) => (
+                            <motion.div
+                                key={image.src}
+                                whileHover={{ scale: 1.025 }}
+                                transition={{ duration: 0.3 }}
+                                className={`group relative overflow-hidden rounded-2xl bg-pawcare-cream ${image.className}`}
+                            >
+                                <img
+                                    src={image.src}
+                                    alt={image.alt}
+                                    loading="lazy"
+                                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                />
+                            </motion.div>
+                        ))}
+                    </div>
+
+                    {/* Floating Trust Badge */}
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.5, duration: 0.5 }}
+                        className="absolute -bottom-5 left-1/2 flex w-[85%] -translate-x-1/2 items-center gap-3 rounded-2xl border border-pawcare-gray bg-pawcare-white p-4 shadow-lg sm:-left-7 sm:w-auto sm:translate-x-0"
+                    >
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pawcare-cream text-pawcare-olive">
+                            <CheckCircle2 className="h-7 w-7" />
+                        </div>
+
+                        <div>
+                            <p className="text-sm font-bold text-pawcare-brown">
+                                Care You Can Trust
+                            </p>
+                            <p className="mt-1 text-xs text-pawcare-black/60">
+                                Because they're family.
+                            </p>
+                        </div>
+
+                        <Sparkles className="ml-auto h-5 w-5 shrink-0 text-pawcare-olive" />
+                    </motion.div>
+                </motion.div>
+
             </div>
         </section>
-    );
-}
-
-function StepCard({ item, align }) {
-    const isRight = align === "right";
-
-    return (
-        <div
-            className={`group overflow-hidden rounded-2xl border border-[#E5DAC9] bg-white/95 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#79A242]/60 hover:shadow-md ${isRight ? "md:text-right" : "md:text-left"
-                }`}
-        >
-            {/* Card Image */}
-            <div className="relative h-40 w-full overflow-hidden bg-[#E9E4CF] sm:h-44">
-                <img
-                    src={item.image}
-                    alt={item.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-
-                <span
-                    className={`absolute top-3 rounded-full bg-[#FAF5ED]/90 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-[#694630] backdrop-blur-xs ${isRight ? "left-3" : "right-3"
-                        }`}
-                >
-                    STEP {item.step}
-                </span>
-            </div>
-
-            {/* Card Content */}
-            <div className="p-5">
-                <div
-                    className={`flex flex-wrap items-baseline gap-2 ${isRight ? "md:justify-end" : "md:justify-start"
-                        }`}
-                >
-                    <h3 className="font-serif text-lg font-bold text-[#4A2E1B]">
-                        {item.title}
-                    </h3>
-
-                    <span className="text-xs font-semibold text-[#79A242]">
-                        {item.subtitle}
-                    </span>
-                </div>
-
-                <p className="mt-1.5 text-sm leading-relaxed text-[#6B5444]">
-                    {item.description}
-                </p>
-            </div>
-        </div>
     );
 }
 
