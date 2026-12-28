@@ -8,6 +8,7 @@ import {
     Heart,
     ArrowRight,
     CheckCircle2,
+    PawPrint,
 } from "lucide-react";
 
 const services = [
@@ -112,7 +113,14 @@ function Services() {
     };
 
     return (
-        <section id="services" className="bg-[#FAF5ED] px-6 py-16 md:py-24">
+        <section id="services" className="bg-[#FAF5ED] px-6 py-16 md:py-24 relative ">
+            {/* Paw Prints */}
+            <PawPrint
+                className="pointer-events-none absolute right-[8%] top-8 h-10 w-10 rotate-[-20deg] text-[#694630] opacity-20"
+                fill="#694630"
+                stroke="#694630"
+            />
+
             <div className="mx-auto max-w-7xl">
                 {/* Section Header */}
                 <motion.div
@@ -136,7 +144,7 @@ function Services() {
                 {/* Two-Part Layout */}
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
                     {/* Left Part: Sticky Service Names */}
-                    <aside className="lg:sticky lg:top-24 lg:col-span-5">
+                    <aside className="lg:sticky lg:top-[30%] lg:col-span-5">
                         <div className="rounded-2xl border border-[#E8DFD3] bg-[#FBF8F3] p-4 shadow-xs">
                             <p className="mb-3 px-2 text-xs font-semibold tracking-[2px] text-[#7A6352] uppercase">
                                 Services
@@ -152,15 +160,15 @@ function Services() {
                                             type="button"
                                             onClick={() => handleSelectService(service.id)}
                                             className={`group flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition-all duration-200 ${isActive
-                                                    ? "border-[#694630] bg-[#694630] text-[#FAF5ED] shadow-sm"
-                                                    : "border-transparent bg-[#FAF5ED]/70 text-[#4A2E1B] hover:border-[#D6C7B5] hover:bg-[#E9E4CF]/60"
+                                                ? "border-[#694630] bg-[#694630] text-[#FAF5ED] shadow-sm"
+                                                : "border-transparent bg-[#FAF5ED]/70 text-[#4A2E1B] hover:border-[#D6C7B5] hover:bg-[#E9E4CF]/60"
                                                 }`}
                                         >
                                             <div className="flex min-w-0 items-center gap-3">
                                                 <span
                                                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors ${isActive
-                                                            ? "bg-[#79A242] text-white"
-                                                            : "bg-[#E6E5C8] text-[#4A2E1B] group-hover:bg-[#79A242] group-hover:text-white"
+                                                        ? "bg-[#79A242] text-white"
+                                                        : "bg-[#E6E5C8] text-[#4A2E1B] group-hover:bg-[#79A242] group-hover:text-white"
                                                         }`}
                                                 >
                                                     <Icon className="h-5 w-5" strokeWidth={1.8} />
@@ -179,8 +187,8 @@ function Services() {
                                             </div>
                                             <ArrowRight
                                                 className={`h-4 w-4 shrink-0 transition-transform ${isActive
-                                                        ? "translate-x-0.5 text-[#FAF5ED]"
-                                                        : "text-[#694630] group-hover:translate-x-0.5"
+                                                    ? "translate-x-0.5 text-[#FAF5ED]"
+                                                    : "text-[#694630] group-hover:translate-x-0.5"
                                                     }`}
                                             />
                                         </button>
@@ -207,8 +215,8 @@ function Services() {
                                     viewport={{ once: true, amount: 0.25 }}
                                     transition={{ duration: 0.45, ease: "easeOut" }}
                                     className={`rounded-2xl border p-6 transition-all duration-300 md:p-8 ${isActive
-                                            ? "border-[#79A242] bg-white shadow-md"
-                                            : "border-[#E8DFD3] bg-[#FBF8F3] shadow-xs"
+                                        ? "border-[#79A242] bg-white shadow-md"
+                                        : "border-[#E8DFD3] bg-[#FBF8F3] shadow-xs"
                                         }`}
                                 >
                                     <div className="flex items-start justify-between gap-4">

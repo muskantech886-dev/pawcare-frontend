@@ -1,6 +1,7 @@
 
 import { motion } from "framer-motion";
-import { PawPrint } from "lucide-react";
+import { NavLink } from "react-router-dom";
+import { PawPrint, ArrowRight } from "lucide-react";
 
 const vets = [
     {
@@ -120,6 +121,24 @@ function Veterinarians() {
                             </p>
                         </motion.div>
                     ))}
+                </motion.div>
+
+                {/* View All Vets Button */}
+                <motion.div
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.5 }}
+                    className="mt-10 flex justify-center"
+                >
+                    <NavLink
+                        to="/vets"
+                        className="group inline-flex items-center gap-2 rounded-full bg-[#694630] px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#79A242] hover:shadow-md"
+                    >
+                        View All Vets
+
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </NavLink>
                 </motion.div>
 
             </div>

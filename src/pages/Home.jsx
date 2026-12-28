@@ -7,6 +7,7 @@ import WhyChooseUs from "../components/home/WhyChooseUs";
 import Veterinarians from "../components/home/Veterinarians";
 import Testimonials from "../components/home/Testimonials";
 import FAQ from "../components/home/FAQ";
+import BlogSection from "../components/home/BlogSection";
 export default function Home() {
     return (
         <main>
@@ -17,7 +18,9 @@ export default function Home() {
             <WhyChooseUs />
             <Veterinarians />
             <Testimonials />
+            <BlogSection />
             <FAQ />
+
 
 
         </main>

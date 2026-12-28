@@ -93,10 +93,10 @@ function FAQ() {
 
                     <NavLink
                         to="/faq"
-                        className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#D6C7B5] bg-white px-6 py-3 text-sm font-semibold text-[#694630] shadow-sm transition-all duration-300 hover:border-[#694630] hover:bg-[#694630] hover:text-white"
+                        className=" group mt-7 inline-flex items-center gap-2 rounded-full border border-[#D6C7B5] bg-white px-6 py-3 text-sm font-semibold text-[#694630] shadow-sm transition-all duration-300 hover:border-[#694630] hover:bg-[#694630] hover:text-white"
                     >
                         View All FAQs
-                        <ArrowRight className="h-4 w-4" />
+                        <ArrowRight className="h-4 w-4  transition-transform duration-300 group-hover:translate-x-1" />
                     </NavLink>
                 </motion.div>
 

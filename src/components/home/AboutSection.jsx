@@ -6,7 +6,7 @@ function AboutSection() {
     return (
         <section className="relative bg-[#F5ECE0] px-6 py-16 md:py-24 overflow-hidden">
             {/* Subtle decorative paw print */}
-            <div className="hidden lg:block absolute right-10 top-1/2 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+            <div className="hidden lg:block absolute right-20 top-15 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
                 <PawPrint className="w-16 h-16 fill-[#E5D6C3] rotate-12" />
             </div>
 
@@ -47,10 +47,10 @@ function AboutSection() {
 
                     <NavLink
                         to="/about"
-                        className="inline-flex items-center gap-2 bg-[#694630] hover:bg-[#4A2E1B] text-white px-6 py-3 rounded-full text-sm font-medium transition-colors duration-300 shadow-sm"
+                        className=" group inline-flex items-center gap-2 bg-[#694630] hover:bg-[#4A2E1B] text-white px-6 py-3 rounded-full text-sm font-medium transition-colors duration-300 shadow-sm"
                     >
                         <span>Learn More</span>
-                        <ArrowRight className="w-4 h-4" />
+                        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </NavLink>
                 </motion.div>
             </div>

@@ -25,10 +25,10 @@ function Navbar() {
 
     return (
         <nav
-            className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-[#FAF5ED]/95 backdrop-blur-sm ${scrolled ? "shadow-sm py-3 border-b border-[#E8DFD3]" : "py-4"
+            className={`fixed top-0 left-0 w-full h-20 flex z-50 transition-all duration-300 bg-[#FAF5ED]/95 backdrop-blur-sm ${scrolled ? "shadow-sm py-3 border-b border-[#E8DFD3]" : "py-4"
                 }`}
         >
-            <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+            <div className="w-full px-6 flex items-center justify-between">
                 {/* Logo */}
                 <NavLink to="/" className="flex items-center gap-2.5 group">
                     <img src="/logo-main.png" alt="logo" className="h-22 w-35" />

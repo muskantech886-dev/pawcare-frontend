@@ -9,13 +9,15 @@ function Hero() {
                 <PawPrint className="w-12 h-12 fill-[#E5D8C5] -rotate-12" />
             </div>
 
+
+
             <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 {/* Left Content */}
                 <div className="relative z-10">
                     {/* Pill Badge */}
                     <div className="inline-flex items-center gap-1.5 bg-[#A3B16E] text-white text-xs font-medium px-4 py-1.5 rounded-full mb-6 shadow-xs">
-                        <span>Healthy Pets. Happy Lives.</span>
-                        <span aria-hidden="true">🧡</span>
+                        <span>●</span><span>Healthy Pets. Happy Lives.</span>
+
                     </div>
 
                     {/* Heading */}
@@ -37,10 +39,10 @@ function Hero() {
                     <div className="flex flex-wrap items-center gap-4">
                         <NavLink
                             to="/appointment"
-                            className="inline-flex items-center gap-2 bg-[#694630] hover:bg-[#4A2E1B] text-white px-6 py-3 rounded-full text-sm font-medium transition-colors duration-300 shadow-sm"
+                            className="group inline-flex items-center gap-2 bg-pawcare-brown hover:bg-[#4A2E1B] text-white px-6 py-3 rounded-full text-sm font-medium transition-colors duration-300 shadow-sm"
                         >
                             <span>Book an Appointment</span>
-                            <ArrowRight className="w-4 h-4" />
+                            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                         </NavLink>
 
                         <a
@@ -56,8 +58,8 @@ function Hero() {
                 {/* Right Image with Olive Accent */}
                 <div className="relative">
                     {/* Decorative olive-green backdrop */}
-                    <div className="absolute -top-3 -right-3 w-32 h-32 bg-[#9EB067] rounded-3xl -z-0" />
-                    <div className="absolute -bottom-3 -left-3 w-28 h-28 bg-[#9EB067] rounded-3xl -z-0" />
+                    <div className="absolute -top-3 -right-3 w-32 h-60 bg-[#9EB067] rounded-3xl -z-0" />
+                    <div className="absolute -bottom-3 -left-3 w-28 h-35 bg-[#9EB067] rounded-3xl -z-0" />
 
                     <div className="relative z-10 rounded-[2rem] overflow-hidden shadow-lg border-4 border-[#FAF5ED]">
                         <img
