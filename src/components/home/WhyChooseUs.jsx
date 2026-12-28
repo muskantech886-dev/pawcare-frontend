@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { Heart, PawPrint, Home, ShieldCheck } from "lucide-react";
 
@@ -9,7 +10,7 @@ const reasons = [
         description:
             "Licensed veterinarians and specialists delivering accurate diagnostics and gentle treatment.",
         icon: Heart,
-        image: '/service4.png',
+        image: "/service4.png",
         alt: "Veterinarian gently examining a golden retriever",
     },
     {
@@ -19,7 +20,7 @@ const reasons = [
         description:
             "Calm, fear-free handling designed around comfort, preventive routines, and emotional ease.",
         icon: PawPrint,
-        image: '/service1.png',
+        image: "/service1.png",
         alt: "Puppy and kitten resting peacefully together",
     },
     {
@@ -29,7 +30,7 @@ const reasons = [
         description:
             "Clean, well-equipped exam and grooming spaces built for safety and quick recovery.",
         icon: Home,
-        image: '/service2.png',
+        image: "/service2.png",
         alt: "Modern sunlit veterinary examination room",
     },
     {
@@ -39,15 +40,58 @@ const reasons = [
         description:
             "Transparent guidance and lasting relationships with families across every life stage.",
         icon: ShieldCheck,
-        image: '/service3.png',
+        image: "/service3.png",
         alt: "Happy pet owner with golden retriever and veterinarian",
     },
 ];
 
 function WhyChooseUs() {
     return (
-        <section className="bg-[#FAF5ED] px-6 py-16 md:py-24">
-            <div className="mx-auto max-w-5xl">
+        <section className="relative overflow-hidden bg-[#FAF5ED] px-6 py-16 md:py-24">
+
+            {/* Left and Right Decorative Paw Prints */}
+            <div className="pointer-events-none absolute inset-0 z-0">
+
+                <PawPrint
+                    className="absolute left-[20%] top-[15%] h-10 w-10 -rotate-12 text-[#694630] opacity-20"
+                    fill="#694630"
+                    stroke="#694630"
+                />
+
+                <PawPrint
+                    className="absolute right-[25%] top-[20%] h-20 w-20 rotate-12 text-[#694630] opacity-20"
+                    fill="#694630"
+                    stroke="#694630"
+                />
+
+                <PawPrint
+                    className="absolute left-[9%] top-[48%] h-12 w-12 rotate-45 text-[#694630] opacity-15"
+                    fill="#694630"
+                    stroke="#694630"
+                />
+
+                <PawPrint
+                    className="absolute right-[20%] top-[50%] h-10 w-10 -rotate-12 text-[#694630] opacity-15"
+                    fill="#694630"
+                    stroke="#694630"
+                />
+
+                <PawPrint
+                    className="absolute bottom-[12%] left-[10%] h-11 w-11 rotate-12 text-[#694630] opacity-20"
+                    fill="#694630"
+                    stroke="#694630"
+                />
+
+                <PawPrint
+                    className="absolute bottom-[37%] right-[10%] h-12 w-12 -rotate-12 text-[#694630] opacity-20"
+                    fill="#694630"
+                    stroke="#694630"
+                />
+
+            </div>
+
+            <div className="relative z-10 mx-auto max-w-5xl">
+
                 {/* Heading */}
                 <motion.div
                     initial={{ opacity: 0, y: 14 }}
@@ -59,17 +103,20 @@ function WhyChooseUs() {
                     <span className="inline-block rounded-full bg-[#E9E4CF] px-3.5 py-1 text-xs font-semibold tracking-wider text-[#694630] uppercase">
                         Our Standard
                     </span>
+
                     <h2 className="mt-3 font-serif text-3xl font-bold text-[#4A2E1B] md:text-4xl">
                         Why Choose PAWCARE?
                     </h2>
+
                     <p className="mt-1.5 text-sm text-[#6B5444] md:text-base">
                         Because they deserve the best.
                     </p>
                 </motion.div>
 
-                {/* Center Stepper with Alternating Left/Right Steps */}
+                {/* Center Stepper */}
                 <div className="relative">
-                    {/* Center Vertical Track (Desktop) / Left Track (Mobile) */}
+
+                    {/* Vertical Track */}
                     <div
                         aria-hidden="true"
                         className="absolute top-2 bottom-2 left-6 w-px -translate-x-1/2 bg-[#D8CBB8] md:left-1/2"
@@ -86,6 +133,7 @@ function WhyChooseUs() {
                     />
 
                     <div className="space-y-10 md:space-y-14">
+
                         {reasons.map((item, index) => {
                             const Icon = item.icon;
                             const isEven = index % 2 === 0;
@@ -103,7 +151,8 @@ function WhyChooseUs() {
                                     }}
                                     className="relative grid grid-cols-[48px_1fr] items-center gap-4 md:grid-cols-[1fr_72px_1fr] md:gap-6"
                                 >
-                                    {/* Left Side (Desktop: card on even steps, spacer on odd) */}
+
+                                    {/* Left Side */}
                                     <div className="hidden md:block">
                                         {isEven && (
                                             <StepCard item={item} align="left" />
@@ -126,28 +175,29 @@ function WhyChooseUs() {
                                                 strokeWidth={1.8}
                                             />
                                         </motion.div>
+
                                         <span className="mt-1 rounded-full bg-[#E9E4CF] px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#694630]">
                                             {item.step}
                                         </span>
                                     </div>
 
-                                    {/* Right Side (Desktop: spacer on even steps, card on odd; Mobile: always shows card) */}
+                                    {/* Right Side / Mobile Card */}
                                     <div className="md:col-start-3">
                                         <div className="md:hidden">
                                             <StepCard item={item} align="left" />
                                         </div>
+
                                         {!isEven && (
                                             <div className="hidden md:block">
-                                                <StepCard
-                                                    item={item}
-                                                    align="left"
-                                                />
+                                                <StepCard item={item} align="left" />
                                             </div>
                                         )}
                                     </div>
+
                                 </motion.div>
                             );
                         })}
+
                     </div>
                 </div>
             </div>
@@ -163,7 +213,7 @@ function StepCard({ item, align }) {
             className={`group overflow-hidden rounded-2xl border border-[#E5DAC9] bg-white/95 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#79A242]/60 hover:shadow-md ${isRight ? "md:text-right" : "md:text-left"
                 }`}
         >
-            {/* Card Image Banner */}
+            {/* Card Image */}
             <div className="relative h-40 w-full overflow-hidden bg-[#E9E4CF] sm:h-44">
                 <img
                     src={item.image}
@@ -171,6 +221,7 @@ function StepCard({ item, align }) {
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
+
                 <span
                     className={`absolute top-3 rounded-full bg-[#FAF5ED]/90 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-[#694630] backdrop-blur-xs ${isRight ? "left-3" : "right-3"
                         }`}
@@ -188,10 +239,12 @@ function StepCard({ item, align }) {
                     <h3 className="font-serif text-lg font-bold text-[#4A2E1B]">
                         {item.title}
                     </h3>
+
                     <span className="text-xs font-semibold text-[#79A242]">
                         {item.subtitle}
                     </span>
                 </div>
+
                 <p className="mt-1.5 text-sm leading-relaxed text-[#6B5444]">
                     {item.description}
                 </p>

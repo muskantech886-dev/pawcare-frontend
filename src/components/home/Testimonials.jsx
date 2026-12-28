@@ -1,5 +1,6 @@
 
 import { motion } from "framer-motion";
+import { PawPrint } from "lucide-react";
 
 const testimonials = [
     {
@@ -42,8 +43,45 @@ const cardVariants = {
 
 function Testimonials() {
     return (
-        <section className="bg-white py-20 md:py-28">
-            <div className="max-w-7xl mx-auto px-6">
+        <section className="relative overflow-hidden bg-white py-20 md:py-28">
+
+            {/* Decorative Filled Paw Prints */}
+            <div className="pointer-events-none absolute left-[5%] top-12 opacity-20">
+                <PawPrint
+                    className="h-10 w-10 rotate-12 text-[#694630]"
+                    fill="#694630"
+                    stroke="#694630"
+                />
+            </div>
+
+            <div className="pointer-events-none absolute right-[16%] top-16 opacity-15">
+                <PawPrint
+                    className="h-8 w-8 -rotate-12 text-[#694630]"
+                    fill="#694630"
+                    stroke="#694630"
+                />
+            </div>
+
+            <div className="pointer-events-none absolute left-[2%] top-[55%] opacity-15">
+                <PawPrint
+                    className="h-12 w-12 rotate-45 text-[#694630]"
+                    fill="#694630"
+                    stroke="#694630"
+                />
+            </div>
+
+            <div className="pointer-events-none absolute right-[3%] top-[60%] opacity-20">
+                <PawPrint
+                    className="h-10 w-10 -rotate-12 text-[#694630]"
+                    fill="#694630"
+                    stroke="#694630"
+                />
+            </div>
+
+
+
+            {/* Main Content */}
+            <div className="relative z-10 mx-auto max-w-7xl px-6">
 
                 {/* Section Heading */}
                 <motion.div
@@ -51,17 +89,17 @@ function Testimonials() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.5, ease: "easeOut" }}
-                    className="text-center max-w-2xl mx-auto mb-14"
+                    className="mx-auto mb-14 max-w-2xl text-center"
                 >
-                    <p className="text-pawcare-olive font-semibold uppercase tracking-[0.2em] mb-4">
+                    <p className="mb-4 font-semibold uppercase tracking-[0.2em] text-pawcare-olive">
                         Happy Pet Parents
                     </p>
 
-                    <h2 className="text-3xl md:text-5xl font-bold text-pawcare-brown mb-5">
+                    <h2 className="mb-5 text-3xl font-bold text-pawcare-brown md:text-5xl">
                         What Pet Parents Say
                     </h2>
 
-                    <p className="text-pawcare-black/70 text-base md:text-lg leading-relaxed">
+                    <p className="text-base leading-relaxed text-pawcare-black/70 md:text-lg">
                         Nothing makes us happier than seeing pets healthy and
                         their families smiling. Here's what pet parents say.
                     </p>
@@ -73,25 +111,28 @@ function Testimonials() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    className="grid grid-cols-1 md:grid-cols-3 gap-8"
+                    className="grid grid-cols-1 gap-8 md:grid-cols-3"
                 >
-
                     {testimonials.map((testimonial) => (
                         <motion.div
                             key={testimonial.name}
                             variants={cardVariants}
                             whileHover={{ y: -6 }}
-                            transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                            className="bg-pawcare-cream p-8 rounded-2xl hover:shadow-lg transition-shadow duration-300"
+                            transition={{
+                                type: "spring",
+                                stiffness: 300,
+                                damping: 22,
+                            }}
+                            className="rounded-2xl bg-pawcare-cream p-8 shadow-sm transition-shadow duration-300 hover:shadow-lg"
                         >
 
                             {/* Stars */}
-                            <div className="text-yellow-600 text-xl mb-5">
+                            <div className="mb-5 text-xl text-yellow-600">
                                 ★★★★★
                             </div>
 
                             {/* Review */}
-                            <p className="text-pawcare-black/80 leading-relaxed mb-8">
+                            <p className="mb-8 leading-relaxed text-pawcare-black/80">
                                 "{testimonial.review}"
                             </p>
 
@@ -101,14 +142,13 @@ function Testimonials() {
                                     {testimonial.name}
                                 </h3>
 
-                                <p className="text-pawcare-olive text-sm font-medium mt-1">
+                                <p className="mt-1 text-sm font-medium text-pawcare-olive">
                                     {testimonial.pet}
                                 </p>
                             </div>
 
                         </motion.div>
                     ))}
-
                 </motion.div>
 
             </div>
