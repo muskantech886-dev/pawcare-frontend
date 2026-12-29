@@ -131,9 +131,7 @@ function ServicesIntro() {
                                         />
                                     </div>
 
-                                    <span className="text-sm font-semibold tracking-widest text-pawcare-black/25">
-                                        {item.number}
-                                    </span>
+
                                 </div>
 
                                 <h3 className="text-xl font-bold text-pawcare-brown">

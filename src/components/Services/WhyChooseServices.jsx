@@ -1,72 +1,160 @@
 
+import { motion } from "framer-motion";
+import {
+    Heart,
+    Stethoscope,
+    PawPrint,
+    MessageCircleHeart,
+    ArrowUpRight,
+} from "lucide-react";
+
 const reasons = [
     {
-        icon: "❤️",
-        title: "Compassionate Approach",
+        number: "01",
+        icon: Heart,
+        title: "A Gentle, Caring Approach",
         description:
-            "We believe every pet deserves kindness, patience, and personal attention."
+            "We understand that every pet is different. That's why kindness, patience, and a gentle approach are at the heart of every interaction.",
     },
     {
-        icon: "🩺",
-        title: "Quality Care",
+        number: "02",
+        icon: Stethoscope,
+        title: "Attention to Their Wellbeing",
         description:
-            "We focus on responsible care and supporting your pet's health and wellbeing."
+            "From everyday care to health-related concerns, we value thoughtful attention and responsible guidance for your companion.",
     },
     {
-        icon: "🐾",
-        title: "Pet-First Service",
+        number: "03",
+        icon: PawPrint,
+        title: "Care That Feels Personal",
         description:
-            "We consider every pet's individual needs and aim to make each visit comfortable."
+            "Your pet isn't just another appointment. We take their comfort, individual needs, and personality into consideration.",
     },
     {
-        icon: "🤝",
-        title: "Support for Pet Parents",
+        number: "04",
+        icon: MessageCircleHeart,
+        title: "You're Part of the Journey",
         description:
-            "We value clear communication and helping pet parents make informed care decisions."
-    }
+            "We believe good pet care involves pet parents too. Clear communication helps you feel informed and involved.",
+    },
 ];
 
 function WhyChooseServices() {
     return (
-        <section className="bg-white py-20 md:py-28">
-            <div className="max-w-7xl mx-auto px-6">
+        <section className="overflow-hidden bg-pawcare-white py-20 md:py-28">
+            <div className="mx-auto max-w-7xl px-6">
 
-                <div className="text-center max-w-2xl mx-auto mb-14">
-                    <p className="text-pawcare-olive font-semibold uppercase tracking-[0.2em] mb-4">
-                        Why PAWCARE
-                    </p>
+                <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
 
-                    <h2 className="text-3xl md:text-5xl font-bold text-pawcare-brown mb-5">
-                        Care That Comes From the Heart
-                    </h2>
-
-                    <p className="text-pawcare-black/70 text-base md:text-lg">
-                        We want every pet and pet parent to feel welcomed,
-                        supported, and cared for.
-                    </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {reasons.map((reason) => (
-                        <div
-                            key={reason.title}
-                            className="bg-pawcare-cream rounded-2xl p-8 text-center hover:-translate-y-2 transition-all duration-300"
-                        >
-                            <div className="text-5xl mb-6">
-                                {reason.icon}
-                            </div>
-
-                            <h3 className="text-xl font-bold text-pawcare-brown mb-4">
-                                {reason.title}
-                            </h3>
-
-                            <p className="text-pawcare-black/70 leading-relaxed">
-                                {reason.description}
-                            </p>
+                    {/* Left Editorial Content */}
+                    <motion.div
+                        initial={{ opacity: 0, x: -25 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.7 }}
+                    >
+                        <div className="mb-6 flex items-center gap-3">
+                            <span className="h-px w-9 bg-pawcare-olive" />
+                            <span className="text-xs font-bold uppercase tracking-[0.2em] text-pawcare-olive">
+                                The PAWCARE Difference
+                            </span>
                         </div>
-                    ))}
-                </div>
 
+                        <h2 className="text-4xl font-bold leading-[1.15] tracking-tight text-pawcare-brown sm:text-5xl md:text-6xl">
+                            It's Not Just
+                            <span className="block font-serif font-medium italic text-pawcare-olive">
+                                What We Do.
+                            </span>
+                            It's How We Care.
+                        </h2>
+
+                        <p className="mt-7 max-w-lg text-base leading-8 text-pawcare-black/65">
+                            Choosing care for your pet is personal.
+                            You want someone who understands that they're
+                            family, not just another appointment.
+                        </p>
+
+                        <p className="mt-4 max-w-lg text-base leading-8 text-pawcare-black/65">
+                            That's the feeling we want every pet and
+                            pet parent to experience at PAWCARE — a
+                            little more understanding, a little more
+                            attention, and care that comes from the heart.
+                        </p>
+
+                        {/* Image */}
+                        <div className="relative mt-10 overflow-hidden rounded-[2rem]">
+                            <img
+                                src="/whyservice.png"
+                                alt="A veterinarian gently caring for a happy dog"
+                                loading="lazy"
+                                className="h-[280px] w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-[340px]"
+                            />
+
+                            <div className="absolute inset-0 bg-gradient-to-t from-pawcare-black/50 via-transparent to-transparent" />
+
+                            <div className="absolute bottom-6 left-6 flex items-center gap-3">
+                                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-pawcare-olive text-pawcare-white">
+                                    <Heart size={20} />
+                                </div>
+                                <p className="text-sm font-semibold text-pawcare-white">
+                                    Every little paw matters.
+                                </p>
+                            </div>
+                        </div>
+                    </motion.div>
+
+                    {/* Right Reasons */}
+                    <div className="space-y-0">
+                        {reasons.map((reason, index) => {
+                            const Icon = reason.icon;
+
+                            return (
+                                <motion.div
+                                    key={reason.number}
+                                    initial={{ opacity: 0, x: 25 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{
+                                        duration: 0.55,
+                                        delay: index * 0.1,
+                                    }}
+                                    className="group flex gap-5 border-b border-pawcare-gray/60 py-8 first:pt-0 last:border-b-0"
+                                >
+                                    {/* Number and Icon */}
+                                    <div className="flex shrink-0 flex-col items-center gap-3">
+                                        <span className="text-xs font-bold tracking-widest text-pawcare-black/30">
+                                            {reason.number}
+                                        </span>
+
+                                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-pawcare-cream transition-all duration-300 group-hover:bg-pawcare-olive">
+                                            <Icon
+                                                size={22}
+                                                strokeWidth={1.7}
+                                                className="text-pawcare-olive transition-colors duration-300 group-hover:text-pawcare-white"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    {/* Text */}
+                                    <div className="flex-1 pt-1">
+                                        <h3 className="text-lg font-bold text-pawcare-brown transition-colors duration-300 group-hover:text-pawcare-olive sm:text-xl">
+                                            {reason.title}
+                                        </h3>
+
+                                        <p className="mt-3 text-sm leading-7 text-pawcare-black/60 sm:text-base">
+                                            {reason.description}
+                                        </p>
+                                    </div>
+
+                                    <ArrowUpRight
+                                        size={19}
+                                        className="mt-2 shrink-0 text-pawcare-black/25 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-pawcare-olive"
+                                    />
+                                </motion.div>
+                            );
+                        })}
+                    </div>
+                </div>
             </div>
         </section>
     );

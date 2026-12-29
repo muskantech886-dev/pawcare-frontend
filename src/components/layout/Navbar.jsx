@@ -5,7 +5,7 @@ import { PawPrint, Calendar, ChevronDown, Menu, X } from "lucide-react";
 const navLinks = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
-    { name: "Services", path: "/services", hasDropdown: true },
+    { name: "Services", path: "/services" },
     { name: "Our Vets", path: "/vets" },
     { name: "Contact", path: "/contact" },
 ];
@@ -51,9 +51,6 @@ function Navbar() {
                             }
                         >
                             <span>{link.name}</span>
-                            {link.hasDropdown && (
-                                <ChevronDown className="w-3.5 h-3.5 mt-0.5" />
-                            )}
                         </NavLink>
                     ))}
                 </div>
@@ -61,7 +58,7 @@ function Navbar() {
                 {/* Right CTA + Mobile Toggle */}
                 <div className="flex items-center gap-3">
                     <NavLink
-                        to="/appointment"
+                        to="/book-appointment"
                         className="hidden sm:inline-flex items-center gap-2 bg-[#694630] hover:bg-[#4A2E1B] text-white px-5 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 shadow-sm"
                     >
                         <Calendar className="w-4 h-4" />

@@ -1,8 +1,8 @@
 
-import AboutHero from "../components/about/AboutHero";
-import AboutIntro from "../components/about/AboutIntro";
-import MissionVision from "../components/about/MissionVision";
-import OurValues from "../components/about/OurValues";
+import AboutHero from "../components/About/AboutHero";
+import AboutIntro from "../components/About/AboutIntro";
+import MissionVision from "../components/About/MissionVision";
+import OurValues from "../components/About/OurValues";
 
 function About() {
     return (
