@@ -25,7 +25,7 @@ function Navbar() {
 
     return (
         <nav
-            className={`fixed top-0 left-0 w-full h-20 flex z-50 transition-all duration-300 bg-[#FAF5ED]/95 backdrop-blur-sm ${scrolled ? "shadow-sm py-3 border-b border-[#E8DFD3]" : "py-4"
+            className={`sticky top-0 w-full h-20 flex z-50 bg-pawcare-cream/95 transition-all duration-300  ${scrolled ? "shadow-sm py-3 border-b border-[#E8DFD3] backdrop-blur-sm " : "py-4"
                 }`}
         >
             <div className="w-full px-6 flex items-center justify-between">

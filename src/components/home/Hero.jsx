@@ -6,22 +6,22 @@ import { PawPrint } from "lucide-react";
 const slides = [
     {
         id: 1,
-        image: "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=2000&q=90",
+        image: "/hero/heroimage.png",
         alt: "Veterinarian caring for a golden retriever",
     },
     {
         id: 2,
-        image: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=2000&q=90",
+        image: "/hero/herosection2.png",
         alt: "Happy dog receiving pet care",
     },
     {
         id: 3,
-        image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=2000&q=90",
+        image: "/hero/herosection3.png",
         alt: "Dogs enjoying their time together",
     },
     {
         id: 4,
-        image: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=2000&q=90",
+        image: "/hero/herosection4.png",
         alt: "Golden retriever",
     },
 ];
@@ -53,7 +53,7 @@ function Hero() {
                             opacity: { duration: 0.8 },
                             scale: { duration: 5, ease: "linear" },
                         }}
-                        className="absolute inset-0 w-full h-full object-cover"
+                        className="absolute inset-0 w-full h-full object-fit"
                     />
                 </AnimatePresence>
 
