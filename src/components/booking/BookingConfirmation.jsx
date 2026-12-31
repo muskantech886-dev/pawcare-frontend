@@ -1,12 +1,29 @@
 
 import { motion } from "framer-motion";
-import { Check, CalendarDays, Clock, Home, PawPrint } from "lucide-react";
+import {
+    Check,
+    CalendarDays,
+    Clock,
+    Home,
+    PawPrint,
+    UserRound,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 
-import servicesData from "../../data/servicesData";
+import useServices from "../../hooks/useServices";
+import useVets from "../../hooks/useVets";
 
 function BookingConfirmation({ formData }) {
-    const service = servicesData[formData.service];
+    const { services } = useServices();
+    const { vets } = useVets();
+
+    const service = services.find(
+        (item) => item.id === formData.service
+    );
+
+    const vet = vets.find(
+        (item) => item.id === formData.vetId
+    );
 
     const formattedDate = formData.date
         ? new Date(`${formData.date}T12:00:00`).toLocaleDateString(
@@ -41,7 +58,7 @@ function BookingConfirmation({ formData }) {
                 </div>
 
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-pawcare-olive">
-                    Request Submitted
+                    Request Received
                 </p>
 
                 <h1 className="mt-4 text-3xl font-bold text-pawcare-brown md:text-5xl">
@@ -49,10 +66,21 @@ function BookingConfirmation({ formData }) {
                 </h1>
 
                 <p className="mx-auto mt-5 max-w-md text-sm leading-7 text-pawcare-black/65 md:text-base">
-                    Your appointment request has been submitted. Our team will
-                    review your preferred schedule and contact you to confirm
-                    the appointment.
+                    Your appointment request has been successfully received.
+                    Our team will review your preferred schedule and contact
+                    you to confirm your appointment.
                 </p>
+
+                {/* Request Status */}
+                <div className="mt-7 rounded-2xl border border-pawcare-olive/30 bg-pawcare-olive/10 p-4">
+                    <p className="text-sm font-bold text-pawcare-brown">
+                        Request Status: Pending Review
+                    </p>
+                    <p className="mt-1 text-xs leading-6 text-pawcare-black/65">
+                        Your appointment is not confirmed yet. Our team will
+                        contact you after reviewing your request.
+                    </p>
+                </div>
 
                 {/* Appointment Information */}
                 <div className="mt-9 rounded-2xl bg-pawcare-cream/60 p-6 text-left">
@@ -62,9 +90,14 @@ function BookingConfirmation({ formData }) {
 
                     <div className="space-y-4">
                         <div className="flex items-center gap-3">
-                            <PawPrint size={19} className="text-pawcare-olive" />
+                            <PawPrint
+                                size={19}
+                                className="text-pawcare-olive"
+                            />
                             <div>
-                                <p className="text-xs text-pawcare-black/55">Pet Name</p>
+                                <p className="text-xs text-pawcare-black/55">
+                                    Pet Name
+                                </p>
                                 <p className="font-semibold text-pawcare-brown">
                                     {formData.petName}
                                 </p>
@@ -72,9 +105,14 @@ function BookingConfirmation({ formData }) {
                         </div>
 
                         <div className="flex items-center gap-3">
-                            <Check size={19} className="text-pawcare-olive" />
+                            <Check
+                                size={19}
+                                className="text-pawcare-olive"
+                            />
                             <div>
-                                <p className="text-xs text-pawcare-black/55">Service</p>
+                                <p className="text-xs text-pawcare-black/55">
+                                    Service
+                                </p>
                                 <p className="font-semibold text-pawcare-brown">
                                     {service?.title || "Not selected"}
                                 </p>
@@ -82,9 +120,29 @@ function BookingConfirmation({ formData }) {
                         </div>
 
                         <div className="flex items-center gap-3">
-                            <CalendarDays size={19} className="text-pawcare-olive" />
+                            <UserRound
+                                size={19}
+                                className="text-pawcare-olive"
+                            />
                             <div>
-                                <p className="text-xs text-pawcare-black/55">Preferred Date</p>
+                                <p className="text-xs text-pawcare-black/55">
+                                    Preferred Veterinarian
+                                </p>
+                                <p className="font-semibold text-pawcare-brown">
+                                    {vet ? vet.name : "No preference"}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="flex items-center gap-3">
+                            <CalendarDays
+                                size={19}
+                                className="text-pawcare-olive"
+                            />
+                            <div>
+                                <p className="text-xs text-pawcare-black/55">
+                                    Preferred Date
+                                </p>
                                 <p className="font-semibold text-pawcare-brown">
                                     {formattedDate}
                                 </p>
@@ -92,11 +150,16 @@ function BookingConfirmation({ formData }) {
                         </div>
 
                         <div className="flex items-center gap-3">
-                            <Clock size={19} className="text-pawcare-olive" />
+                            <Clock
+                                size={19}
+                                className="text-pawcare-olive"
+                            />
                             <div>
-                                <p className="text-xs text-pawcare-black/55">Preferred Time</p>
+                                <p className="text-xs text-pawcare-black/55">
+                                    Preferred Time
+                                </p>
                                 <p className="font-semibold text-pawcare-brown">
-                                    {formData.time}
+                                    {formData.time || "Not selected"}
                                 </p>
                             </div>
                         </div>

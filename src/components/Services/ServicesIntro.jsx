@@ -35,6 +35,23 @@ const carePrinciples = [
 function ServicesIntro() {
     return (
         <section className="relative overflow-hidden bg-pawcare-white py-20 md:py-28">
+
+            <div className="hidden lg:block absolute right-20 bottom-15 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+            </div>
+            <div className="hidden lg:block absolute left-20 top-15 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+            </div>
+
+
+            <div className="hidden lg:block absolute right-20 top-15 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-16 h-16 fill-[#E5D6C3] rotate-12" />
+            </div>
+
+            <div className="hidden lg:block absolute right-50 top-100 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-16 h-16 fill-[#E5D6C3] rotate-12" />
+            </div>
+
             <div className="mx-auto max-w-7xl px-6">
 
                 {/* Main Introduction */}

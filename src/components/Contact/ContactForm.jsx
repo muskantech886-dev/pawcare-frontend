@@ -43,6 +43,7 @@ function ContactForm() {
 
     return (
         <section className="bg-pawcare-white py-20 md:py-28">
+
             <div className="mx-auto max-w-7xl px-6">
                 <div className="grid overflow-hidden rounded-[2rem] bg-pawcare-cream lg:grid-cols-2">
 

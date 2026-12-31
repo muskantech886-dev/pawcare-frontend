@@ -41,7 +41,17 @@ const reasons = [
 
 function WhyChooseServices() {
     return (
-        <section className="overflow-hidden bg-pawcare-white py-20 md:py-28">
+        <section className=" relative overflow-hidden bg-pawcare-white py-20 md:py-28">
+
+            <div className="hidden lg:block absolute right-20 top-15 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+            </div>
+            <div className="hidden lg:block absolute right-100 bottom-15 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+            </div>
+
+
+
             <div className="mx-auto max-w-7xl px-6">
 
                 <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">

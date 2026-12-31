@@ -5,6 +5,14 @@ import { ArrowDown, PawPrint } from "lucide-react";
 function AboutHero() {
     return (
         <section className="relative overflow-hidden bg-pawcare-cream py-16 md:py-24">
+
+            <div className="hidden lg:block absolute left-20 top-15 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+            </div>
+            <div className="hidden lg:block absolute left-80 bottom-5 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+            </div>
+
             <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
 
                 {/* Left Content */}

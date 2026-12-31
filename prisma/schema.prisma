@@ -1,0 +1,119 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AppointmentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+  COMPLETED
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model Admin {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Service {
+  id              String   @id @default(uuid())
+  title           String
+  slug            String   @unique
+  category        String
+  shortDescription String  @db.Text
+  description     String   @db.Text
+  highlights      String[]
+  price           Decimal? @db.Decimal(10, 2)
+  duration        Int?
+  image           String?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  appointments Appointment[]
+}
+
+model Vet {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  designation String
+  biography   String?  @db.Text
+  experience  String?
+  image       String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  appointments Appointment[]
+}
+
+model Appointment {
+  id          String            @id @default(uuid())
+  ownerName   String
+  email       String
+  phone       String
+  petName     String
+  petType     String
+  breed       String?
+  petAge      String?
+  preferredDate DateTime
+  preferredTime String
+  notes       String?           @db.Text
+  status      AppointmentStatus @default(PENDING)
+
+  serviceId String
+  service   Service @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+
+  vetId String?
+  vet   Vet? @relation(fields: [vetId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+
+  @@index([status, preferredDate])
+  @@index([email])
+}
+
+model Testimonial {
+  id          String        @id @default(uuid())
+  customerName String
+  petName     String?
+  rating      Int
+  review      String        @db.Text
+  image       String?
+  status      PublishStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Blog {
+  id            String        @id @default(uuid())
+  title         String
+  slug          String        @unique
+  excerpt       String?       @db.Text
+  content       String        @db.Text
+  coverImage    String?
+  author        String
+  category      String?
+  status        PublishStatus @default(DRAFT)
+  publishedAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}

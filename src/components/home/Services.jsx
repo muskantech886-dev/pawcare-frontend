@@ -11,111 +11,22 @@ import {
     CheckCircle2,
     PawPrint,
     Apple,
-    House,
 } from "lucide-react";
 
-const services = [
-    {
-        id: "veterinary-care",
-        number: "01",
-        title: "Veterinary Care",
-        tagline: "For their health and comfort.",
-        description:
-            "Comprehensive diagnostics, vaccinations, sick visits, and gentle medical treatment delivered by licensed veterinarians.",
-        highlights: [
-            "Health exams & diagnostics",
-            "Core & lifestyle vaccinations",
-            "Same-day medical support",
-        ],
-        icon: Stethoscope,
-        image: "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=900&q=85",
-        path: "/services",
-    },
-    {
-        id: "grooming",
-        number: "02",
-        title: "Grooming",
-        tagline: "A little extra pampering.",
-        description:
-            "Calm, coat-safe baths, trimming, nail care, and styling tailored to your pet's breed, skin sensitivity, and comfort.",
-        highlights: [
-            "Soothing baths & blowouts",
-            "Breed-appropriate trims",
-            "Ear & nail maintenance",
-        ],
-        icon: Scissors,
-        image: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=85",
-        path: "/services",
-    },
-    {
-        id: "wellness",
-        number: "03",
-        title: "Wellness",
-        tagline: "Healthy habits for life.",
-        description:
-            "Preventive care plans, parasite protection, dental checks, and nutrition guidance to keep pets thriving at every stage.",
-        highlights: [
-            "Annual preventive checkups",
-            "Nutrition & weight plans",
-            "Parasite & dental care",
-        ],
-        icon: ShieldCheck,
-        image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=85",
-        path: "/services",
-    },
-    {
-        id: "personal-attention",
-        number: "04",
-        title: "Personal Attention",
-        tagline: "Care made for every pet.",
-        description:
-            "Unrushed, fear-free handling and tailored check-ins for anxious, senior, or recovering companions.",
-        highlights: [
-            "Fear-free handling",
-            "Senior & recovery support",
-            "Direct owner updates",
-        ],
-        icon: Heart,
-        image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=85",
-        path: "/services",
-    },
-    {
-        id: "boarding-daycare",
-        number: "05",
-        title: "Boarding & Daycare",
-        tagline: "A safe, happy home away from home.",
-        description:
-            "Comfortable boarding and supervised daycare with personalized attention, playful activities, and a safe environment while you're away.",
-        highlights: [
-            "Comfortable overnight stays",
-            "Supervised playtime & activities",
-            "Daily care & owner updates",
-        ],
-        icon: House,
-        image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=85",
-        path: "/services",
-    },
-    {
-        id: "pet-nutrition",
-        number: "06",
-        title: "Pet Nutrition",
-        tagline: "Better nutrition, happier lives.",
-        description:
-            "Personalized dietary recommendations, weight management plans, and nutritional guidance to support your pet's health at every life stage.",
-        highlights: [
-            "Personalized diet recommendations",
-            "Weight management guidance",
-            "Age-specific nutrition plans",
-        ],
-        icon: Apple,
-        image: "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=900&q=85",
-        path: "/services",
-    },
-];
+import useServices from "../../hooks/useServices";
+
+const serviceIcons = {
+    "veterinary-consultation": Stethoscope,
+    vaccination: ShieldCheck,
+    "health-checkups": Heart,
+    "pet-grooming": Scissors,
+    "nutrition-guidance": Apple,
+    "pet-wellness-care": PawPrint,
+};
 
 function ServiceCard({ service, index }) {
     const [isFlipped, setIsFlipped] = useState(false);
-    const Icon = service.icon;
+    const Icon = serviceIcons[service.slug] || PawPrint;
 
     return (
         <motion.article
@@ -136,15 +47,13 @@ function ServiceCard({ service, index }) {
             >
                 <div
                     className={`relative h-full w-full rounded-3xl transition-transform duration-700 ease-in-out [transform-style:preserve-3d] ${isFlipped
-                        ? "[transform:rotateY(180deg)]"
-                        : "group-hover:[transform:rotateY(180deg)]"
+                            ? "[transform:rotateY(180deg)]"
+                            : "group-hover:[transform:rotateY(180deg)]"
                         }`}
                     onClick={() => setIsFlipped((prev) => !prev)}
                 >
                     {/* Front Face */}
-                    <div
-                        className="absolute inset-0 overflow-hidden rounded-3xl border border-pawcare-gray bg-pawcare-white shadow-sm [backface-visibility:hidden]"
-                    >
+                    <div className="absolute inset-0 overflow-hidden rounded-3xl border border-pawcare-gray bg-pawcare-white shadow-sm [backface-visibility:hidden]">
                         <div className="h-[245px] overflow-hidden">
                             <img
                                 src={service.image}
@@ -167,15 +76,13 @@ function ServiceCard({ service, index }) {
                     </div>
 
                     {/* Back Face */}
-                    <div
-                        className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-3xl border border-pawcare-brown bg-pawcare-brown p-6 text-center text-pawcare-white shadow-lg [transform:rotateY(180deg)] [backface-visibility:hidden]"
-                    >
+                    <div className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-3xl border border-pawcare-brown bg-pawcare-brown p-6 text-center text-pawcare-white shadow-lg [transform:rotateY(180deg)] [backface-visibility:hidden]">
                         <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-pawcare-olive/40 bg-pawcare-olive/15 text-pawcare-cream">
                             <Icon className="h-7 w-7" strokeWidth={1.7} />
                         </div>
 
                         <span className="mb-1 text-[11px] font-bold tracking-[2px] text-pawcare-olive">
-                            SERVICE {service.number}
+                            SERVICE {String(index + 1).padStart(2, "0")}
                         </span>
 
                         <h3 className="font-serif text-2xl font-bold">
@@ -199,7 +106,7 @@ function ServiceCard({ service, index }) {
                         </ul>
 
                         <NavLink
-                            to={service.path}
+                            to={`/services/${service.slug}`}
                             onClick={(event) => event.stopPropagation()}
                             className="mt-5 inline-flex items-center gap-2 border-b border-pawcare-olive pb-1 text-sm font-semibold text-pawcare-white transition-colors hover:text-pawcare-olive"
                         >
@@ -214,6 +121,8 @@ function ServiceCard({ service, index }) {
 }
 
 function Services() {
+    const { services, loading, error } = useServices();
+
     return (
         <section
             id="services"
@@ -247,15 +156,29 @@ function Services() {
                 </motion.div>
 
                 {/* Service Cards */}
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                    {services.map((service, index) => (
-                        <ServiceCard
-                            key={service.id}
-                            service={service}
-                            index={index}
-                        />
-                    ))}
-                </div>
+                {loading ? (
+                    <p className="py-12 text-center text-pawcare-brown">
+                        Loading services...
+                    </p>
+                ) : error ? (
+                    <p className="py-12 text-center text-pawcare-brown">
+                        Unable to load services. Please try again later.
+                    </p>
+                ) : services.length === 0 ? (
+                    <p className="py-12 text-center text-pawcare-brown">
+                        No services are currently available.
+                    </p>
+                ) : (
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                        {services.map((service, index) => (
+                            <ServiceCard
+                                key={service.id}
+                                service={service}
+                                index={index}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
         </section>
     );

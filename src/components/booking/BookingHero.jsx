@@ -12,6 +12,17 @@ function BookingHero() {
 
     return (
         <section className="relative overflow-hidden bg-pawcare-cream py-16 md:py-24">
+
+
+
+            <div className="hidden lg:block absolute left-25 top-15 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+            </div>
+
+            <div className="hidden lg:block absolute left-85 bottom-10 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+            </div>
+
             <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2">
                 {/* Content */}
                 <motion.div

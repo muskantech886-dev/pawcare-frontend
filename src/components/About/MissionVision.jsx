@@ -57,6 +57,16 @@ function MissionVision() {
             {/* Decorative Element */}
             <PawPrint className="pointer-events-none absolute -right-8 top-12 h-40 w-40 rotate-[-20deg] text-pawcare-brown/5" />
 
+            <div className="hidden lg:block absolute left-35 top-50 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+            </div>
+
+            <div className="hidden lg:block absolute right-20 bottom-43 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+            </div>
+
+
+
             <div className="relative mx-auto max-w-7xl">
 
                 {/* Section Heading */}

@@ -1,11 +1,21 @@
 
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, Heart } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Heart, PawPrint } from "lucide-react";
 import { Link } from "react-router-dom";
 
 function ServiceHero({ service }) {
     return (
         <section className="relative overflow-hidden bg-pawcare-cream py-16 md:py-24">
+
+            <div className="hidden lg:block absolute left-25 top-20 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+            </div>
+            <div className="hidden lg:block absolute left-80 bottom-2 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+            </div>
+
+
+
             <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
 
                 {/* Content */}

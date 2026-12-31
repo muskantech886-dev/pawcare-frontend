@@ -30,8 +30,22 @@ function AboutIntro() {
     return (
         <section
             id="our-story"
-            className="overflow-hidden bg-pawcare-white px-6 py-20 md:py-28"
+            className=" relative overflow-hidden bg-pawcare-white px-6 py-20 md:py-28"
         >
+
+            <div className="hidden lg:block absolute right-20 bottom-15 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+            </div>
+
+            <div className="hidden lg:block absolute left-25 top-20 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-12 h-12 fill-[#E5D6C3] rotate-12" />
+            </div>
+            <div className="hidden lg:block absolute right-20 top-25-translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+            </div>
+
+
+
             <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
 
                 {/* Left: Image */}

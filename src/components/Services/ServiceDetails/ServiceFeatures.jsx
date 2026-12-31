@@ -5,6 +5,28 @@ import { Check, PawPrint } from "lucide-react";
 function ServiceFeatures({ service }) {
     return (
         <section className="bg-pawcare-cream py-16 md:py-24">
+            <section className="relative overflow-hidden bg-pawcare-white py-16 md:py-24">
+
+
+                <div className="hidden lg:block absolute left-25 top-20 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                    <PawPrint className="w-20 h-20 fill-[#E5D6C3] rotate-12" />
+                </div>
+                <div className="hidden lg:block absolute right-25 top-25 -translate-y-1/2 text-[#E5D6C3] opacity-70 pointer-events-none">
+                    <PawPrint className="w-10 h-10 fill-[#E5D6C3] rotate-12" />
+                </div>
+
+
+                <div className="relative z-10 mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2">
+                    {/* Keep your existing content here */}
+                </div>
+            </section>
+
+
+
+
+
+
+
             <div className="mx-auto max-w-7xl px-6">
                 <motion.div
                     initial={{ opacity: 0, y: 25 }}
