@@ -399,10 +399,10 @@ const AppointmentForm = ({ formData, onChange, onSubmit }) => {
                                                         })
                                                     }
                                                     className={`rounded-xl border px-3 py-3 text-sm font-semibold transition ${selected
-                                                            ? "border-pawcare-olive bg-pawcare-olive text-white"
-                                                            : slot.available
-                                                                ? "border-pawcare-gray/70 bg-white text-pawcare-brown hover:border-pawcare-olive hover:bg-pawcare-olive/10"
-                                                                : "cursor-not-allowed border-gray-200 bg-gray-100 text-gray-400 line-through"
+                                                        ? "border-pawcare-olive bg-pawcare-olive text-white"
+                                                        : slot.available
+                                                            ? "border-pawcare-gray/70 bg-white text-pawcare-brown hover:border-pawcare-olive hover:bg-pawcare-olive/10"
+                                                            : "cursor-not-allowed border-gray-200 bg-gray-100 text-gray-400 line-through"
                                                         }`}
                                                 >
                                                     {slot.label}
@@ -421,6 +421,7 @@ const AppointmentForm = ({ formData, onChange, onSubmit }) => {
                                 <input
                                     type="text"
                                     value={formData.time}
+                                    readOnly
                                     required
                                     tabIndex={-1}
                                     aria-hidden="true"
