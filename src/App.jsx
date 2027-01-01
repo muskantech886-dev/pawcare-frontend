@@ -20,6 +20,7 @@ import AdminProtectedRoute from "./components/admin/AdminProtectedRoute";
 import AdminAppointments from "./pages/admin/AdminAppointments";
 import AdminServices from "./pages/admin/AdminServices";
 import AdminVeterinarians from "./pages/admin/AdminVeterinarians";
+import AdminBlogs from "./pages/admin/AdminBlogs";
 
 function PublicLayout({ children }) {
   return (
@@ -80,6 +81,7 @@ function App() {
             <Route path="appointments" element={<AdminAppointments />} />
             <Route path="services" element={<AdminServices />} />
             <Route path="veterinarians" element={<AdminVeterinarians />} />
+            <Route path="blogs" element={<AdminBlogs />} />
           </Route>
         </Route>
       </Routes>

@@ -50,11 +50,9 @@ model Service {
 model Vet {
   id          String   @id @default(uuid())
   name        String
-  slug        String   @unique
-  designation String
+  designation String?
   biography   String?  @db.Text
-  experience  String?
-  image       String?
+  image       String
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -109,10 +107,7 @@ model Blog {
   excerpt       String?       @db.Text
   content       String        @db.Text
   coverImage    String?
-  author        String
-  category      String?
   status        PublishStatus @default(DRAFT)
-  publishedAt   DateTime?
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
 }

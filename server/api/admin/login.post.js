@@ -31,8 +31,6 @@ export default defineHandler(async (event) => {
         },
     });
 
-    console.log(admin)
-
     const isValid = admin
         ? await bcrypt.compare(password, admin.passwordHash)
         : false;

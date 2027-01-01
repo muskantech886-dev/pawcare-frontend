@@ -8,6 +8,7 @@ import {
     Users,
     Settings,
     LogOut,
+    FileText,
 } from "lucide-react";
 
 const navigation = [
@@ -31,6 +32,11 @@ const navigation = [
         path: "/admin/veterinarians",
         icon: Users,
     },
+    {
+        label: "Blogs",
+        path: "/admin/blogs",
+        icon: FileText,
+    }
 ];
 
 function AdminSidebar({ onClose, onLogout }) {

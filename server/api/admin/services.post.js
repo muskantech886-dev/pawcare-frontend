@@ -1,7 +1,7 @@
 
 import { defineHandler } from "nitro";
 import { readBody, createError } from "h3";
-import { Prisma } from "../../generated/prisma/client";
+import { Prisma } from "../../../generated/prisma/client";
 
 import prisma from "../../utils/prisma.js";
 import { requireAdmin } from "../../utils/requireAdmin.js";
