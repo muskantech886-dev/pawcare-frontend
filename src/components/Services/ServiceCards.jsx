@@ -91,10 +91,6 @@ function ServiceCards() {
                                     />
 
                                     <div className="absolute inset-0 bg-gradient-to-t from-pawcare-black/65 via-transparent to-transparent" />
-
-                                    <span className="absolute left-5 top-5 rounded-full bg-pawcare-white/95 px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-pawcare-brown">
-                                        {service.category}
-                                    </span>
                                 </div>
 
                                 {/* Content */}

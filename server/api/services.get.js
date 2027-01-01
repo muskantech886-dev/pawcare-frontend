@@ -13,7 +13,6 @@ export default defineHandler(async () => {
             id: true,
             title: true,
             slug: true,
-            category: true,
             shortDescription: true,
             description: true,
             highlights: true,

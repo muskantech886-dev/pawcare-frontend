@@ -31,19 +31,18 @@ model Admin {
 }
 
 model Service {
-  id              String   @id @default(uuid())
-  title           String
-  slug            String   @unique
-  category        String
-  shortDescription String  @db.Text
-  description     String   @db.Text
-  highlights      String[]
-  price           Decimal? @db.Decimal(10, 2)
-  duration        Int?
-  image           String?
-  isActive        Boolean  @default(true)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id               String   @id @default(uuid())
+  title            String
+  slug             String   @unique
+  shortDescription String   @db.Text
+  description      String   @db.Text
+  highlights       String[]
+  price            Decimal? @db.Decimal(10, 2)
+  duration         Int?
+  image            String?
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 
   appointments Appointment[]
 }

@@ -4,7 +4,6 @@ const services = [
     {
         title: "Veterinary Consultation",
         slug: "veterinary-consultation",
-        category: "Expert Guidance",
         image: "/service1.png",
         shortDescription:
             "Professional veterinary guidance to help you understand your pet's health, behaviour, and everyday care needs.",
@@ -20,7 +19,6 @@ const services = [
     {
         title: "Vaccination",
         slug: "vaccination",
-        category: "Preventive Care",
         image: "/service2.png",
         shortDescription:
             "Support your pet's preventive healthcare with appropriate vaccination guidance.",
@@ -36,7 +34,6 @@ const services = [
     {
         title: "Health Checkups",
         slug: "health-checkups",
-        category: "Health Monitoring",
         image: "/service3.png",
         shortDescription:
             "Routine health assessments to help you stay informed about your pet's overall wellbeing.",
@@ -52,7 +49,6 @@ const services = [
     {
         title: "Pet Grooming",
         slug: "pet-grooming",
-        category: "Hygiene & Comfort",
         image: "/service4.png",
         shortDescription:
             "Thoughtful grooming to support your pet's cleanliness, coat condition, and everyday comfort.",
@@ -68,7 +64,6 @@ const services = [
     {
         title: "Nutrition Guidance",
         slug: "nutrition-guidance",
-        category: "Healthy Nutrition",
         image: "/service1.png",
         shortDescription:
             "Understand your pet's dietary needs and make more informed feeding decisions.",
@@ -84,7 +79,6 @@ const services = [
     {
         title: "Pet Wellness Care",
         slug: "pet-wellness-care",
-        category: "Everyday Wellbeing",
         image: "/service2.png",
         shortDescription:
             "Support your companion's everyday wellbeing with thoughtful and consistent care.",

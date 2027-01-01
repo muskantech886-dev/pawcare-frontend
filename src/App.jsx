@@ -12,25 +12,77 @@ import Vets from "./pages/Vets";
 import Contact from "./pages/Contact";
 import BookAppointment from "./pages/BookAppointment";
 
+// Admin pages
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminLayout from "./components/admin/AdminLayout";
+import AdminProtectedRoute from "./components/admin/AdminProtectedRoute";
+import AdminAppointments from "./pages/admin/AdminAppointments";
+import AdminServices from "./pages/admin/AdminServices";
+import AdminVeterinarians from "./pages/admin/AdminVeterinarians";
+
+function PublicLayout({ children }) {
+  return (
+    <>
+      <Navbar />
+      {children}
+      <Footer />
+    </>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-
       <Routes>
-        <Route path="/" element={<Home />} />
+        {/* Public website */}
+        <Route
+          path="/"
+          element={<PublicLayout><Home /></PublicLayout>}
+        />
 
-        {/* Services */}
-        <Route path="/services" element={<Services />} />
-        <Route path="/services/:slug" element={<ServiceDetails />} />
+        <Route
+          path="/services"
+          element={<PublicLayout><Services /></PublicLayout>}
+        />
 
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/vets" element={<Vets />} />
-        <Route path="/book-appointment" element={<BookAppointment />} />
+        <Route
+          path="/services/:slug"
+          element={<PublicLayout><ServiceDetails /></PublicLayout>}
+        />
+
+        <Route
+          path="/about"
+          element={<PublicLayout><About /></PublicLayout>}
+        />
+
+        <Route
+          path="/contact"
+          element={<PublicLayout><Contact /></PublicLayout>}
+        />
+
+        <Route
+          path="/vets"
+          element={<PublicLayout><Vets /></PublicLayout>}
+        />
+
+        <Route
+          path="/book-appointment"
+          element={<PublicLayout><BookAppointment /></PublicLayout>}
+        />
+
+        {/* Admin authentication */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+
+        <Route element={<AdminProtectedRoute />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route path="dashboard" element={<AdminDashboard />} />
+            <Route path="appointments" element={<AdminAppointments />} />
+            <Route path="services" element={<AdminServices />} />
+            <Route path="veterinarians" element={<AdminVeterinarians />} />
+          </Route>
+        </Route>
       </Routes>
-
-      <Footer />
     </BrowserRouter>
   );
 }

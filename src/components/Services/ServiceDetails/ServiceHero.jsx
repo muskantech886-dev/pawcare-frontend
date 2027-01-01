@@ -36,7 +36,7 @@ function ServiceHero({ service }) {
                         <span className="h-px w-9 bg-pawcare-olive" />
 
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-pawcare-olive">
-                            {service.category}
+                            {service.duration || ""}
                         </p>
                     </div>
 
