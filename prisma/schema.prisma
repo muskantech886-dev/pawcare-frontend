@@ -30,6 +30,16 @@ model Admin {
   updatedAt    DateTime @updatedAt
 }
 
+
+model SiteSettings {
+  id        String   @id @default("default")
+  address   String?
+  email     String?
+  phone     String?
+  updatedAt DateTime @updatedAt
+}
+
+
 model Service {
   id               String   @id @default(uuid())
   title            String

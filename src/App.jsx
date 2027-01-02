@@ -23,6 +23,7 @@ import AdminAppointments from "./pages/admin/AdminAppointments";
 import AdminServices from "./pages/admin/AdminServices";
 import AdminVeterinarians from "./pages/admin/AdminVeterinarians";
 import AdminBlogs from "./pages/admin/AdminBlogs";
+import AdminSettings from "./pages/admin/AdminSettings";
 
 
 
@@ -88,6 +89,7 @@ function App() {
             <Route path="services" element={<AdminServices />} />
             <Route path="veterinarians" element={<AdminVeterinarians />} />
             <Route path="blogs" element={<AdminBlogs />} />
+            <Route path="settings" element={<AdminSettings />} />
           </Route>
         </Route>
       </Routes>
