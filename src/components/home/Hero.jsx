@@ -7,21 +7,25 @@ const slides = [
     {
         id: 1,
         image: "/hero/heroimage.png",
+        mobileImage: "/hero/mobilehero1.png",
         alt: "Veterinarian caring for a golden retriever",
     },
     {
         id: 2,
         image: "/hero/herosection2.png",
+        mobileImage: "/hero/mobilehero2.png",
         alt: "Happy dog receiving pet care",
     },
     {
         id: 3,
         image: "/hero/herosection3.png",
+        mobileImage: "/hero/mobilehero3.png",
         alt: "Dogs enjoying their time together",
     },
     {
         id: 4,
         image: "/hero/herosection4.png",
+        mobileImage: "/hero/mobilehero4.png",
         alt: "Golden retriever",
     },
 ];
@@ -39,13 +43,11 @@ function Hero() {
 
     return (
         <>
-            <section className="relative w-full h-[420px] sm:h-[520px] lg:h-[600px] overflow-hidden bg-[#E9E4CF]">
+            <section className="relative w-full h-[580px] sm:h-[520px] lg:h-[600px] overflow-hidden bg-[#E9E4CF]">
 
                 <AnimatePresence mode="wait">
-                    <motion.img
+                    <motion.div
                         key={slides[activeIndex].id}
-                        src={slides[activeIndex].image}
-                        alt={slides[activeIndex].alt}
                         initial={{ opacity: 0, scale: 1.04 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0 }}
@@ -53,8 +55,21 @@ function Hero() {
                             opacity: { duration: 0.8 },
                             scale: { duration: 5, ease: "linear" },
                         }}
-                        className="absolute inset-0 w-full h-full object-fit"
-                    />
+                        className="absolute inset-0"
+                    >
+                        <picture>
+                            <source
+                                media="(max-width: 767px)"
+                                srcSet={slides[activeIndex].mobileImage}
+                            />
+
+                            <img
+                                src={slides[activeIndex].image}
+                                alt={slides[activeIndex].alt}
+                                className="w-full h-full object-cover"
+                            />
+                        </picture>
+                    </motion.div>
                 </AnimatePresence>
 
                 {/* Pagination */}
@@ -101,9 +116,7 @@ function Hero() {
                                     key={item}
                                     className="flex items-center gap-3 whitespace-nowrap"
                                 >
-                                    <PawPrint
-                                        className="w-4 h-4 text-pawcare-white"
-                                    />
+                                    <PawPrint className="w-4 h-4 text-pawcare-white" />
                                     <span className="text-white text-xs font-semibold tracking-wider">
                                         {item}
                                     </span>
