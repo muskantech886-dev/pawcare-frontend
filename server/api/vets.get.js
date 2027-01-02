@@ -1,3 +1,4 @@
+
 import { defineHandler } from "nitro";
 import prisma from "../utils/prisma.js";
 
@@ -12,10 +13,8 @@ export default defineHandler(async () => {
         select: {
             id: true,
             name: true,
-            slug: true,
             designation: true,
             biography: true,
-            experience: true,
             image: true,
         },
     });
@@ -23,5 +22,5 @@ export default defineHandler(async () => {
     return {
         success: true,
         data: vets,
-    }
+    };
 });
