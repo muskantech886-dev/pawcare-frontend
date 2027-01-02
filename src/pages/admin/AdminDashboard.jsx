@@ -1,4 +1,4 @@
-
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
     CalendarDays,
@@ -8,55 +8,102 @@ import {
     ArrowUpRight,
 } from "lucide-react";
 
-const stats = [
+const statsConfig = [
     {
         title: "Total Appointments",
-        value: "—",
+        key: "totalAppointments",
         description: "All booking records",
         icon: CalendarDays,
     },
     {
         title: "Pending Requests",
-        value: "—",
+        key: "pendingAppointments",
         description: "Awaiting confirmation",
         icon: Clock3,
     },
     {
         title: "Completed",
-        value: "—",
+        key: "completedAppointments",
         description: "Completed appointments",
         icon: CheckCircle2,
     },
     {
         title: "Total Services",
-        value: "—",
+        key: "totalServices",
         description: "Available services",
         icon: Stethoscope,
     },
 ];
 
 function AdminDashboard() {
+    const [dashboard, setDashboard] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        const fetchDashboard = async () => {
+            try {
+                const response = await fetch("/api/admin/dashboard", {
+                    credentials: "same-origin",
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(
+                        result.statusMessage ||
+                        result.message ||
+                        "Failed to load dashboard."
+                    );
+                }
+
+                setDashboard(result.data);
+            } catch (error) {
+                setError(error.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchDashboard();
+    }, []);
+
+    if (loading) {
+        return (
+            <div className="py-20 text-center text-gray-500">
+                Loading dashboard...
+            </div>
+        );
+    }
+
+    if (error) {
+        return (
+            <div className="p-5 rounded-xl bg-red-50 text-red-600">
+                {error}
+            </div>
+        );
+    }
+
     return (
         <div className="space-y-8">
-            {/* Page heading */}
+            {/* Heading */}
             <div>
                 <h2 className="text-2xl font-bold text-pawcare-black">
                     Overview
                 </h2>
-
                 <p className="text-sm text-gray-500 mt-1">
                     Here's what's happening at PAWCARE.
                 </p>
             </div>
 
-            {/* Statistics cards */}
+            {/* Statistics */}
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-                {stats.map((stat, index) => {
+                {statsConfig.map((stat, index) => {
                     const Icon = stat.icon;
 
                     return (
                         <motion.div
-                            key={stat.title}
+                            key={stat.key}
                             initial={{ opacity: 0, y: 15 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * 0.08 }}
@@ -78,7 +125,7 @@ function AdminDashboard() {
                             </p>
 
                             <h3 className="text-3xl font-bold text-pawcare-black mt-1">
-                                {stat.value}
+                                {dashboard.stats[stat.key]}
                             </h3>
 
                             <p className="text-xs text-gray-500 mt-2">
@@ -89,7 +136,7 @@ function AdminDashboard() {
                 })}
             </div>
 
-            {/* Recent appointments */}
+            {/* Recent Appointments */}
             <section className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                 <div className="p-5 sm:p-6">
                     <h3 className="text-lg font-bold text-pawcare-black">
@@ -97,23 +144,63 @@ function AdminDashboard() {
                     </h3>
 
                     <p className="text-sm text-gray-500 mt-1">
-                        Your latest appointment requests will appear here.
+                        Your latest appointment requests.
                     </p>
                 </div>
 
-                <div className="border-t border-gray-100 px-6 py-14 text-center">
-                    <div className="w-14 h-14 mx-auto rounded-full bg-pawcare-cream flex items-center justify-center text-pawcare-brown">
-                        <CalendarDays size={25} />
+                {dashboard.recentAppointments.length === 0 ? (
+                    <div className="border-t border-gray-100 px-6 py-14 text-center">
+                        <CalendarDays
+                            size={30}
+                            className="mx-auto text-pawcare-brown"
+                        />
+                        <h4 className="font-semibold mt-4">
+                            No appointments yet
+                        </h4>
+                        <p className="text-sm text-gray-500 mt-2">
+                            New appointment requests will appear here.
+                        </p>
                     </div>
+                ) : (
+                    <div className="overflow-x-auto">
+                        <table className="w-full text-sm text-left">
+                            <thead className="bg-gray-50 text-gray-500">
+                                <tr>
+                                    <th className="px-6 py-4">Owner</th>
+                                    <th className="px-6 py-4">Pet</th>
+                                    <th className="px-6 py-4">Service</th>
+                                    <th className="px-6 py-4">Status</th>
+                                </tr>
+                            </thead>
 
-                    <h4 className="text-base font-semibold text-pawcare-black mt-4">
-                        No appointment data loaded
-                    </h4>
+                            <tbody className="divide-y divide-gray-100">
+                                {dashboard.recentAppointments.map(
+                                    (appointment) => (
+                                        <tr key={appointment.id}>
+                                            <td className="px-6 py-4 font-medium">
+                                                {appointment.ownerName}
+                                            </td>
 
-                    <p className="text-sm text-gray-500 mt-2 max-w-sm mx-auto">
-                        Appointment records will appear here when we connect the dashboard to the database.
-                    </p>
-                </div>
+                                            <td className="px-6 py-4">
+                                                {appointment.petName}
+                                            </td>
+
+                                            <td className="px-6 py-4">
+                                                {appointment.service?.name || "—"}
+                                            </td>
+
+                                            <td className="px-6 py-4">
+                                                <span className="px-3 py-1 rounded-full text-xs font-medium bg-pawcare-cream text-pawcare-brown">
+                                                    {appointment.status}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    )
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
             </section>
         </div>
     );
