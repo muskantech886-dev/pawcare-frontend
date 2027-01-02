@@ -11,6 +11,8 @@ import About from "./pages/About";
 import Vets from "./pages/Vets";
 import Contact from "./pages/Contact";
 import BookAppointment from "./pages/BookAppointment";
+import Blogs from "./pages/Blogs";
+import BlogDetails from "./pages/BlogDetails";
 
 // Admin pages
 import AdminLogin from "./pages/admin/AdminLogin";
@@ -21,6 +23,8 @@ import AdminAppointments from "./pages/admin/AdminAppointments";
 import AdminServices from "./pages/admin/AdminServices";
 import AdminVeterinarians from "./pages/admin/AdminVeterinarians";
 import AdminBlogs from "./pages/admin/AdminBlogs";
+
+
 
 function PublicLayout({ children }) {
   return (
@@ -66,6 +70,8 @@ function App() {
           path="/vets"
           element={<PublicLayout><Vets /></PublicLayout>}
         />
+        <Route path="/blogs" element={<PublicLayout><Blogs /></PublicLayout>} />
+        <Route path="/blogs/:id" element={<PublicLayout><BlogDetails /></PublicLayout>} />
 
         <Route
           path="/book-appointment"
