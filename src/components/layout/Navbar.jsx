@@ -8,6 +8,7 @@ const navLinks = [
     { name: "About", path: "/about" },
     { name: "Services", path: "/services" },
     { name: "Our Vets", path: "/vets" },
+    { name: "Blogs", path: "/blogs" },
     { name: "Contact", path: "/contact" },
 ];
 
@@ -47,7 +48,7 @@ function Navbar() {
                     <img
                         src="/logo-main.png"
                         alt="Pawcare Logo"
-                        className="h-20 sm:h-14 w-auto object-contain"
+                        className="h-20 sm:h-27 w-auto object-contain"
                     />
                 </NavLink>
 
